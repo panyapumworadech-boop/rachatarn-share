@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RACHATARN SHARE</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+body {
+  background: #151515;
+  color: #d4af37;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 30px;
+}
+button {
+  background: #06C755;
+  color: white;
+  padding: 16px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<h1>RACHATARN</h1>
+<h2>ร้านราชฐาน</h2>
+<p>คุณค่าแห่งการสะสม ความทรงจำแห่งกาลเวลา</p>
+
+<button id="share" disabled>
+แชร์ผ่าน LINE
+</button>
+<p id="status"></p>
+
+<script>
+async function start() {
+  const status = document.getElementById("status");
+  try {
+    await liff.init({
+      liffId: "2013414903-suZtkRRX"
+    });
+
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+
+    if (!liff.isApiAvailable("shareTargetPicker")) {
+      status.textContent = "ไม่สามารถแชร์จากอุปกรณ์นี้ได้";
+      return;
+    }
+
+    document.getElementById("share").disabled = false;
+  } catch (error) {
+    status.textContent = "เชื่อมต่อ LINE ไม่สำเร็จ";
+  }
+}
+
+document.getElementById("share").onclick = async function() {
+  const status = document.getElementById("status");
+  try {
+    const result = await liff.shareTargetPicker([
+      {
+        type: "text",
+        text: "ร้านราชฐาน RACHATARN\nคุณค่าแห่งการสะสม ความทรงจำแห่งกาลเวลา\nhttps://sites.google.com/view/rachatarn"
+      }
+    ]);
+    status.textContent = result ? "แชร์สำเร็จ" : "ยกเลิกการแชร์";
+  } catch (error) {
+    status.textContent = "แชร์ไม่สำเร็จ";
+  }
+};
+
+start();
+</script>
+
+</body>
+</html>

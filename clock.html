@@ -1,0 +1,139 @@
+ 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นาฬิกาอำนวยศิลป์ 2570</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+body {
+  background: #151515;
+  color: #d4af37;
+  font-family: sans-serif;
+  text-align: center;
+  margin: 12px;
+}
+img {
+  width: 100%;
+  max-width: 600px;
+}
+button {
+  background: #06C755;
+  color: white;
+  padding: 16px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  margin: 12px;
+}
+</style>
+</head>
+<body>
+
+<a href="https://lin.ee/PWq1Ikc">
+<img id="poster" alt="นาฬิกาอำนวยศิลป์">
+</a>
+
+<br>
+<button id="share" disabled>แชร์ให้เพื่อนผ่าน LINE</button>
+<p id="status"></p>
+
+<script>
+const imageUrl = new URL(
+  "นาฬิกาอำนวยศิลป์_ปีใหม่2570_V01.jpg",
+  location.href
+).href;
+
+const orderUrl = "https://lin.ee/PWq1Ikc";
+const shareUrl = "https://liff.line.me/2013414903-suZtkRRX/clock.html";
+
+document.getElementById("poster").src = imageUrl;
+
+const status = document.getElementById("status");
+const button = document.getElementById("share");
+
+async function start() {
+  try {
+    await liff.init({
+      liffId: "2013414903-suZtkRRX"
+    });
+
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+
+    if (!liff.isApiAvailable("shareTargetPicker")) {
+      status.textContent = "กรุณาเปิดผ่าน LINE";
+      return;
+    }
+
+    button.disabled = false;
+  } catch (error) {
+    status.textContent = "เชื่อมต่อ LINE ไม่สำเร็จ";
+  }
+}
+
+button.onclick = async function () {
+  try {
+    const result = await liff.shareTargetPicker([
+      {
+        type: "flex",
+        altText: "นาฬิกาอำนวยศิลป์ 399 บาท จ่าย 1 ได้ 2",
+        contents: {
+          type: "bubble",
+          hero: {
+            type: "image",
+            url: imageUrl,
+            size: "full",
+            aspectRatio: "1:1",
+            aspectMode: "fit",
+            action: {
+              type: "uri",
+              uri: orderUrl
+            }
+          },
+          footer: {
+            type: "box",
+            layout: "vertical",
+            spacing: "sm",
+            contents: [
+              {
+                type: "button",
+                style: "primary",
+                color: "#06C755",
+                action: {
+                  type: "uri",
+                  label: "สอบถาม / สั่งซื้อ",
+                  uri: orderUrl
+                }
+              },
+              {
+                type: "button",
+                action: {
+                  type: "uri",
+                  label: "แชร์ให้เพื่อน",
+                  uri: shareUrl
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]);
+
+    status.textContent = result
+      ? "แชร์สำเร็จ"
+      : "ยกเลิกการแชร์";
+
+  } catch (error) {
+    status.textContent = "แชร์ไม่สำเร็จ";
+  }
+};
+
+start();
+</script>
+
+</body>
+</html>

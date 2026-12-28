@@ -55,6 +55,55 @@ href="https://sites.google.com/view/rachatarn/เหรยญครองรา�
 aria-label="เหรียญครองราชย์สามวาระ"></a>
 
 </div>
+ 
+<div style="text-align:center;padding:20px;">
+  <button id="shareLINE" disabled
+    style="background:#06C755;color:white;
+    border:0;border-radius:12px;padding:15px 30px;
+    font-size:20px;cursor:pointer;">
+    แชร์ผ่าน LINE
+  </button>
+  <p id="shareStatus" style="color:white;"></p>
+</div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+const button = document.getElementById("shareLINE");
+const status = document.getElementById("shareStatus");
+
+async function startShare() {
+  try {
+    await liff.init({
+      liffId: "2013414903-suZtkRRX"
+    });
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+    button.disabled = !liff.isApiAvailable("shareTargetPicker");
+    if (button.disabled) {
+      status.textContent = "ไม่สามารถแชร์จากหน้านี้ได้";
+    }
+  } catch (error) {
+    status.textContent = "เชื่อมต่อ LINE ไม่สำเร็จ";
+  }
+}
+
+button.onclick = async function () {
+  try {
+    const result = await liff.shareTargetPicker([{
+      type: "text",
+      text: "ร้านราชฐาน RACHATARN\nโปรโมชั่นต้อนรับปีใหม่ 2570\nคลิกดูรายละเอียดสินค้า\nhttps://liff.line.me/2013414903-suZtkRRX/newyear.html"
+    }]);
+    status.textContent = result ? "แชร์สำเร็จ" : "ยกเลิกการแชร์";
+  } catch (error) {
+    status.textContent = "แชร์ไม่สำเร็จ";
+  }
+};
+
+startShare();
+</script>
+
 
 </body>
 </html>

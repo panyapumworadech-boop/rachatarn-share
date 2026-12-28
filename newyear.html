@@ -91,10 +91,51 @@ async function startShare() {
 
 button.onclick = async function () {
   try {
-    const result = await liff.shareTargetPicker([{
-      type: "text",
-      text: "ร้านราชฐาน RACHATARN\nโปรโมชั่นต้อนรับปีใหม่ 2570\nคลิกดูรายละเอียดสินค้า\nhttps://liff.line.me/2013414903-suZtkRRX/newyear.html"
-    }]);
+   const result = await liff.shareTargetPicker([
+  {
+    type: "flex",
+    altText: "ร้านราชฐาน โปรโมชั่นปีใหม่ 2570",
+    contents: {
+      type: "bubble",
+      hero: {
+        type: "image",
+        url: document.querySelector(".poster img").src,
+        size: "full",
+        aspectRatio: "1:1",
+        aspectMode: "fit",
+        action: {
+          type: "uri",
+          uri: "https://liff.line.me/2013414903-suZtkRRX/newyear.html"
+        }
+      },
+      footer: {
+        type: "box",
+        layout: "vertical",
+        spacing: "sm",
+        contents: [
+          {
+            type: "button",
+            style: "primary",
+            color: "#06C755",
+            action: {
+              type: "uri",
+              label: "ดูรายละเอียดสินค้า",
+              uri: "https://liff.line.me/2013414903-suZtkRRX/newyear.html"
+            }
+          },
+          {
+            type: "button",
+            action: {
+              type: "uri",
+              label: "แชร์ให้เพื่อน",
+              uri: "https://liff.line.me/2013414903-suZtkRRX/newyear.html"
+            }
+          }
+        ]
+      }
+    }
+  }
+]);
     status.textContent = result ? "แชร์สำเร็จ" : "ยกเลิกการแชร์";
   } catch (error) {
     status.textContent = "แชร์ไม่สำเร็จ";

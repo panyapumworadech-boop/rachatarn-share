@@ -1,157 +1,306 @@
- 
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RACHATARN โปรโมชั่นปีใหม่ 2570</title>
+<title>RACHATARN LINE Smart Share V2.0</title>
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
   background: #180d09;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-.poster {
-  position: relative;
-  width: 100%;
+main {
   max-width: 800px;
   margin: auto;
+}
+.poster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
 }
 .poster img {
   display: block;
   width: 100%;
   height: auto;
 }
-.zone {
-  position: absolute;
-  width: 50%;
-  height: 50%;
+.buttons {
+  padding: 16px;
+  text-align: center;
 }
-.one { top: 0; left: 0; }
-.two { top: 0; right: 0; }
-.three { bottom: 0; left: 0; }
-.four { bottom: 0; right: 0; }
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 0;
+  border-radius: 10px;
+  background: white;
+  color: #180d09;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.green {
+  background: #06C755;
+  color: white;
+}
+button:disabled {
+  opacity: .5;
+}
+#promotion {
+  padding: 20px;
+  text-align: center;
+}
+.gold {
+  color: #F5D58B;
+}
+.offer {
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #D4AF37;
+  border-radius: 10px;
+}
+.offer img {
+  width: 100%;
+  max-width: 320px;
+}
 </style>
 </head>
 <body>
+<main>
 
-<div class="poster">
-
-<img src="newyear2570_v11.png.png" alt="โปรโมชั่นปีใหม่ 2570 ร้านราชฐาน">
-
-
-
-<a class="zone two"
-href="https://sites.google.com/view/rachatarn/เหรยญกาญจนาภเษก-๒๕๓๙"
-aria-label="เหรียญกาญจนาภิเษก"></a>
-
-<a class="zone three"
-href="https://sites.google.com/view/rachatarn/เหรยญพระพทธปญจภาค-๒๕๓๙"
-aria-label="เหรียญพระพุทธปัญจภาคี"></a>
-
-<a class="zone four"
-href="https://sites.google.com/view/rachatarn/เหรยญครองราชย-๕๐-ป-๖๐-ป-และ-๗๐-ป"
-aria-label="เหรียญครองราชย์สามวาระ"></a>
-
+<div id="sharePage">
+  <div class="poster" id="poster"></div>
+  <div class="buttons">
+    <a id="promoLink" class="btn green">
+      รับสิทธิพิเศษ
+    </a>
+    <a id="homeLink" class="btn">
+      เยี่ยมชมร้านราชฐาน
+    </a>
+    <button id="shareLINE" class="btn" disabled>
+      แชร์ให้เพื่อน
+    </button>
+    <p id="shareStatus"></p>
+  </div>
 </div>
- 
-<div style="text-align:center;padding:20px;">
-  <button id="shareLINE" disabled
-    style="background:#06C755;color:white;
-    border:0;border-radius:12px;padding:15px 30px;
-    font-size:20px;cursor:pointer;">
-    แชร์ผ่าน LINE
-  </button>
-  <p id="shareStatus" style="color:white;"></p>
-</div>
+
+<section id="promotion" hidden>
+  <h1 class="gold">ร้านราชฐาน RACHATARN</h1>
+  <h2>โปรโมชั่นต้อนรับปีใหม่ 2570</h2>
+  <p>จัดส่งฟรีทุกชุด จำนวนจำกัด</p>
+
+  <div class="offer">
+    <img src="newyear_02.png" alt="กาญจนาภิเษก">
+    <h3>เหรียญกาญจนาภิเษก 10 เหรียญ</h3>
+    <h2 class="gold">299 บาท / ชุด</h2>
+  </div>
+
+  <div class="offer">
+    <img src="newyear_03.png" alt="ปัญจภาคี">
+    <h3>เหรียญพระพุทธปัญจภาคี 5 เหรียญ</h3>
+    <h2 class="gold">599 บาท / ชุด</h2>
+  </div>
+
+  <div class="offer">
+    <img src="newyear_04.png" alt="สามวาระ">
+    <h3>เหรียญครองสิริราชสมบัติ 50 ปี 60 ปี และ 70 ปี</h3>
+    <h2 class="gold">399 บาท / ชุด</h2>
+  </div>
+
+  <a id="orderLink" class="btn green">
+    สอบถาม / สั่งซื้อผ่าน LINE OA
+  </a>
+  <a id="storeLink" class="btn">
+    เยี่ยมชมร้านราชฐาน
+  </a>
+  <p class="gold">
+    คุณค่าแห่งการสะสม<br>
+    ความทรงจำแห่งกาลเวลา
+  </p>
+</section>
+
+</main>
 
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
 <script>
+const BASE =
+  "https://panyapumworadech-boop.github.io/rachatarn-share/";
+
+const LIFF_ID = "2013414903-suZtkRRX";
+
+const OA = "https://lin.ee/wg1wdoT";
+
+const HOME = "https://sites.google.com/view/rachatarn";
+
+const PROMO = BASE + "newyear.html?view=promo";
+
+const SHARE =
+  "https://liff.line.me/" + LIFF_ID + "/newyear.html?v=4";
+
+const items = [
+  {
+    image: "newyear_01.png",
+    label: "ติดต่อร้านราชฐาน",
+    uri: OA
+  },
+  {
+    image: "newyear_02.png",
+    label: "เหรียญกาญจนาภิเษก",
+    uri: encodeURI(HOME + "/เหรยญกาญจนาภเษก-๒๕๓๙")
+  },
+  {
+    image: "newyear_03.png",
+    label: "เหรียญพระพุทธปัญจภาคี",
+    uri: encodeURI(HOME + "/เหรยญพระพทธปญจภาค-๒๕๓๙")
+  },
+  {
+    image: "newyear_04.png",
+    label: "เหรียญครองราชย์สามวาระ",
+    uri: encodeURI(HOME + "/เหรยญครองราชย-๕๐-ป-๖๐-ป-และ-๗๐-ป")
+  }
+];
+
 const button = document.getElementById("shareLINE");
-const status = document.getElementById("shareStatus");
+const statusText = document.getElementById("shareStatus");
+
+document.getElementById("promoLink").href = PROMO;
+document.getElementById("homeLink").href = HOME;
+document.getElementById("orderLink").href = OA;
+document.getElementById("storeLink").href = HOME;
+
+items.forEach(item => {
+  const a = document.createElement("a");
+  a.href = item.uri;
+  const img = document.createElement("img");
+  img.src = BASE + item.image;
+  img.alt = item.label;
+  a.appendChild(img);
+  document.getElementById("poster").appendChild(a);
+});
+
+function flexImage(item) {
+  return {
+    type: "image",
+    url: BASE + item.image,
+    flex: 1,
+    size: "full",
+    aspectRatio: "1:1",
+    aspectMode: "fit",
+    action: {
+      type: "uri",
+      label: item.label,
+      uri: item.uri
+    }
+  };
+}
+
+function flexRow(a, b) {
+  return {
+    type: "box",
+    layout: "horizontal",
+    spacing: "none",
+    paddingAll: "0px",
+    contents: [
+      flexImage(items[a]),
+      flexImage(items[b])
+    ]
+  };
+}
+
+function flexButton(label, uri, primary) {
+  const result = {
+    type: "button",
+    style: primary ? "primary" : "link",
+    action: {
+      type: "uri",
+      label: label,
+      uri: uri
+    }
+  };
+  if (primary) result.color = "#06C755";
+  return result;
+}
 
 async function startShare() {
   try {
-    await liff.init({
-      liffId: "2013414903-suZtkRRX"
-    });
+    await liff.init({ liffId: LIFF_ID });
+
     if (!liff.isLoggedIn()) {
       liff.login();
       return;
     }
-    button.disabled = !liff.isApiAvailable("shareTargetPicker");
+
+    button.disabled =
+      !liff.isApiAvailable("shareTargetPicker");
+
     if (button.disabled) {
-      status.textContent = "ไม่สามารถแชร์จากหน้านี้ได้";
+      statusText.textContent =
+        "ไม่สามารถแชร์จากหน้านี้ได้";
     }
   } catch (error) {
-    status.textContent = "เชื่อมต่อ LINE ไม่สำเร็จ";
+    statusText.textContent =
+      "เชื่อมต่อ LINE ไม่สำเร็จ";
   }
 }
 
 button.onclick = async function () {
+  button.disabled = true;
+
   try {
-   const result = await liff.shareTargetPicker([
-  {
-    type: "flex",
-    altText: "ร้านราชฐาน โปรโมชั่นปีใหม่ 2570",
-    contents: {
-      type: "bubble",
-      hero: {
-        type: "image",
-        url: document.querySelector(".poster img").src,
-        size: "full",
-        aspectRatio: "1:1",
-        aspectMode: "fit",
-        action: {
-          type: "uri",
-          uri: "https://liff.line.me/2013414903-suZtkRRX/newyear.html"
+    const result = await liff.shareTargetPicker([
+      {
+        type: "flex",
+        altText: "ร้านราชฐาน โปรโมชั่นปีใหม่ 2570",
+        contents: {
+          type: "bubble",
+          hero: {
+            type: "box",
+            layout: "vertical",
+            spacing: "none",
+            paddingAll: "0px",
+            contents: [
+              flexRow(0, 1),
+              flexRow(2, 3)
+            ]
+          },
+          footer: {
+            type: "box",
+            layout: "vertical",
+            spacing: "sm",
+            contents: [
+              flexButton("รับสิทธิพิเศษ", PROMO, true),
+              flexButton("เยี่ยมชมร้านราชฐาน", HOME, false),
+              flexButton("แชร์ให้เพื่อน", SHARE, false)
+            ]
+          }
         }
-      },
-      footer: {
-        type: "box",
-        layout: "vertical",
-        spacing: "sm",
-        contents: [
-      
-           {
-  type: "button",
-  style: "primary",
-  color: "#06C755",
-  action: {
-    type: "uri",
-    label: "รับสิทธิ์พิเศษ",
-    uri: "https://lin.ee/wg1wdoT"
-  }
-},
-{
-  type: "button",
-  action: {
-    type: "uri",
-    label: "ดูรายละเอียดสินค้า",
-    uri: "https://liff.line.me/2013414903-suZtkRRX/newyear.html?v=3"
-  }
-},
-{
-  type: "button",
-  action: {
-    type: "uri",
-    label: "แชร์ให้เพื่อน",
-    uri: "https://liff.line.me/2013414903-suZtkRRX/newyear.html?v=3"
-  }
-}
-]
-}
-}
-}
-]);
-    status.textContent = result ? "แชร์สำเร็จ" : "ยกเลิกการแชร์";
+      }
+    ]);
+
+    statusText.textContent =
+      result ? "แชร์สำเร็จ" : "ยกเลิกการแชร์";
+
   } catch (error) {
-    status.textContent = "แชร์ไม่สำเร็จ";
+    statusText.textContent = "แชร์ไม่สำเร็จ";
+    console.error(error);
+  } finally {
+    button.disabled = false;
   }
 };
 
-startShare();
+if (new URLSearchParams(location.search).get("view") === "promo") {
+  document.getElementById("sharePage").hidden = true;
+  document.getElementById("promotion").hidden = false;
+} else {
+  startShare();
+}
 </script>
-
 
 </body>
 </html>

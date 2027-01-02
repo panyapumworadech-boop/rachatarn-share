@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Share | RACHATARN</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+body{margin:0;padding:30px 18px;background:#180d09;color:#f5d58b;font-family:Arial,sans-serif;text-align:center}
+main{max-width:550px;margin:auto}button{width:100%;padding:18px;background:#06c755;color:#fff;border:0;border-radius:12px;font-size:19px;cursor:pointer}button:disabled{opacity:.5}#status{color:white;line-height:1.6}
+</style>
+</head>
+<body><main><h2>Smart Share</h2><p>ร้านราชฐาน RACHATARN และนาฬิกาอำนวยศิลป์</p><button id="share" disabled>แชร์ครบ 3 ส่วนผ่าน LINE</button><p id="status">กำลังเชื่อมต่อ LINE...</p></main>
+<script>
+const LIFF_ID="2013414903-suZtkRRX";
+const BASE="https://panyapumworadech-boop.github.io/rachatarn-share/";
+const OA="https://lin.ee/wg1wdoT";
+const HOME="https://sites.google.com/view/rachatarn";
+const PROMO=BASE+"newyear.html?view=promo";
+const SHARE="https://liff.line.me/"+LIFF_ID+"/newyear.html?v=4";
+const clockOrder="https://lin.ee/PWq1Ikc";
+const clockShare="https://liff.line.me/"+LIFF_ID+"/clock.html";
+const clockImage=new URL("นาฬิกาอำนวยศิลป์_ปีใหม่2570_V01.jpg",BASE).href;
+const introText=["เพราะความทรงจำดี ๆ มีคุณค่าเสมอ","","ขอฝาก 2 สิ่งแทนความทรงจำ ทั้งความผูกพันและคุณค่าแห่งการสะสม","","อาจถูกใจท่าน หรือเป็นสิ่งที่ใครบางคนกำลังมองหา","","ฝากชม ฝากแชร์ ด้วยไมตรีจิตครับ 🙏"].join("\n");
+const items=[
+{image:"newyear_01.png",label:"ติดต่อร้านราชฐาน",uri:OA},
+{image:"newyear_02.png",label:"เหรียญกาญจนาภิเษก",uri:encodeURI(HOME+"/เหรยญกาญจนาภเษก-๒๕๓๙")},
+{image:"newyear_03.png",label:"เหรียญพระพุทธปัญจภาคี",uri:encodeURI(HOME+"/เหรยญพระพทธปญจภาค-๒๕๓๙")},
+{image:"newyear_04.png",label:"เหรียญครองราชย์สามวาระ",uri:encodeURI(HOME+"/เหรยญครองราชย-๕๐-ป-๖๐-ป-และ-๗๐-ป")}
+];
+function flexImage(item){return {type:"image",url:BASE+item.image,flex:1,size:"full",aspectRatio:"1:1",aspectMode:"fit",action:{type:"uri",label:item.label,uri:item.uri}}}
+function flexRow(a,b){return {type:"box",layout:"horizontal",spacing:"none",paddingAll:"0px",contents:[flexImage(items[a]),flexImage(items[b])]}}
+function flexButton(label,uri,primary){const r={type:"button",style:primary?"primary":"link",action:{type:"uri",label,uri}};if(primary)r.color="#06C755";return r}
+function rachatarnFlex(){return {type:"flex",altText:"ร้านราชฐาน โปรโมชั่นปีใหม่ 2570",contents:{type:"bubble",hero:{type:"box",layout:"vertical",spacing:"none",paddingAll:"0px",contents:[flexRow(0,1),flexRow(2,3)]},footer:{type:"box",layout:"vertical",spacing:"sm",contents:[flexButton("รับสิทธิพิเศษ",PROMO,true),flexButton("เยี่ยมชมร้านราชฐาน",HOME,false),flexButton("แชร์ให้เพื่อน",SHARE,false)]}}}}
+function clockFlex(){return {type:"flex",altText:"นาฬิกาอำนวยศิลป์ 399 บาท จ่าย 1 ได้ 2",contents:{type:"bubble",hero:{type:"image",url:clockImage,size:"full",aspectRatio:"1:1",aspectMode:"fit",action:{type:"uri",uri:clockOrder}},footer:{type:"box",layout:"vertical",spacing:"sm",contents:[{type:"button",style:"primary",color:"#06C755",action:{type:"uri",label:"สอบถาม / สั่งซื้อ",uri:clockOrder}},{type:"button",action:{type:"uri",label:"แชร์ให้เพื่อน",uri:clockShare}}]}}}}
+const button=document.getElementById("share"),statusText=document.getElementById("status");
+async function start(){try{if(typeof liff==="undefined"){statusText.textContent="โหลด LINE LIFF ไม่สำเร็จ กรุณาเปิดผ่านเว็บไซต์จริง";return}await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return}if(!liff.isApiAvailable("shareTargetPicker")){statusText.textContent="กรุณาเปิดผ่าน LINE ที่รองรับการแชร์";return}button.disabled=false;statusText.textContent="พร้อมแชร์ครบ 3 ส่วน"}catch(error){statusText.textContent="เชื่อมต่อ LINE ไม่สำเร็จ";console.error(error)}}
+button.onclick=async()=>{button.disabled=true;try{const result=await liff.shareTargetPicker([{type:"text",text:introText},rachatarnFlex(),clockFlex()]);statusText.textContent=result?"ส่งคำสั่งแชร์สำเร็จ":"ยกเลิกการแชร์"}catch(error){statusText.textContent="แชร์ไม่สำเร็จ";console.error(error)}finally{button.disabled=false}};
+start();
+</script></body></html>

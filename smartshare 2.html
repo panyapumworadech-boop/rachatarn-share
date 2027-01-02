@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Share | RACHATARN</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #180d09;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+main { max-width: 560px; margin: auto; }
+h1 { color: #f5d58b; }
+.preview {
+  background: #302019;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 18px 0;
+  text-align: left;
+  line-height: 1.8;
+}
+button {
+  background: #06c755;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  font-size: 19px;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; }
+#status { line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+<h1>Smart Share</h1>
+<p>ร้านราชฐาน RACHATARN และนาฬิกาอำนวยศิลป์</p>
+<div class="preview">
+<strong>ส่งผ่าน LINE พร้อมกัน 3 ข้อความ</strong>
+<p>1. ข้อความแนะนำ</p>
+<p>2. Flex Message ร้านราชฐาน</p>
+<p>3. Flex Message นาฬิกาอำนวยศิลป์</p>
+</div>
+<button id="share" disabled>แชร์ทั้ง 3 ข้อความผ่าน LINE</button>
+<p id="status">กำลังเชื่อมต่อ LINE...</p>
+</main>
+
+<script>
+const LIFF_ID = "2013414903-suZtkRRX";
+const BASE =
+  "https://panyapumworadech-boop.github.io/rachatarn-share/";
+
+const OA = "https://lin.ee/wg1wdoT";
+const HOME = "https://sites.google.com/view/rachatarn";
+const PROMO = BASE + "newyear.html?view=promo";
+const RACHATARN_SHARE =
+  "https://liff.line.me/" + LIFF_ID + "/newyear.html?v=4";
+
+const CLOCK_ORDER = "https://lin.ee/PWq1Ikc";
+const CLOCK_SHARE =
+  "https://liff.line.me/" + LIFF_ID + "/clock.html";
+const CLOCK_IMAGE = new URL(
+  "นาฬิกาอำนวยศิลป์_ปีใหม่2570_V01.jpg",
+  BASE
+).href;
+
+const introText = `🎁 สวัสดีปีใหม่ 2570 🎁
+
+ขอส่งความปรารถนาดี พร้อมแนะนำของที่ระลึก
+และของขวัญที่น่าสนใจ 2 รายการ
+
+🏅 ร้านราชฐาน RACHATARN
+คุณค่าแห่งการสะสม ความทรงจำแห่งกาลเวลา
+
+🕰️ นาฬิกาตราสัญลักษณ์อำนวยศิลป์
+ของขวัญแห่งความทรงจำ
+
+สามารถดูรายละเอียดและติดต่อได้
+จากการ์ดทั้งสองรายการด้านล่างครับ`;
+
+const items = [
+  {
+    image: "newyear_01.png",
+    label: "ติดต่อร้านราชฐาน",
+    uri: OA
+  },
+  {
+    image: "newyear_02.png",
+    label: "เหรียญกาญจนาภิเษก",
+    uri: encodeURI(HOME + "/เหรยญกาญจนาภเษก-๒๕๓๙")
+  },
+  {
+    image: "newyear_03.png",
+    label: "เหรียญพระพุทธปัญจภาคี",
+    uri: encodeURI(HOME + "/เหรยญพระพทธปญจภาค-๒๕๓๙")
+  },
+  {
+    image: "newyear_04.png",
+    label: "เหรียญครองราชย์สามวาระ",
+    uri: encodeURI(HOME + "/เหรยญครองราชย-๕๐-ป-๖๐-ป-และ-๗๐-ป")
+  }
+];
+
+function flexImage(item) {
+  return {
+    type: "image",
+    url: BASE + item.image,
+    flex: 1,
+    size: "full",
+    aspectRatio: "1:1",
+    aspectMode: "fit",
+    action: {
+      type: "uri",
+      label: item.label,
+      uri: item.uri
+    }
+  };
+}
+
+function flexRow(a, b) {
+  return {
+    type: "box",
+    layout: "horizontal",
+    spacing: "none",
+    paddingAll: "0px",
+    contents: [
+      flexImage(items[a]),
+      flexImage(items[b])
+    ]
+  };
+}
+
+function flexButton(label, uri, primary) {
+  const result = {
+    type: "button",
+    style: primary ? "primary" : "link",
+    action: {
+      type: "uri",
+      label: label,
+      uri: uri
+    }
+  };
+  if (primary) result.color = "#06C755";
+  return result;
+}
+
+function rachatarnFlex() {
+  return {
+    type: "flex",
+    altText: "ร้านราชฐาน โปรโมชั่นปีใหม่ 2570",
+    contents: {
+      type: "bubble",
+      hero: {
+        type: "box",
+        layout: "vertical",
+        spacing: "none",
+        paddingAll: "0px",
+        contents: [
+          flexRow(0, 1),
+          flexRow(2, 3)
+        ]
+      },
+      footer: {
+        type: "box",
+        layout: "vertical",
+        spacing: "sm",
+        contents: [
+          flexButton("รับสิทธิพิเศษ", PROMO, true),
+          flexButton("เยี่ยมชมร้านราชฐาน", HOME, false),
+          flexButton("แชร์ให้เพื่อน", RACHATARN_SHARE, false)
+        ]
+      }
+    }
+  };
+}
+
+function clockFlex() {
+  return {
+    type: "flex",
+    altText: "นาฬิกาอำนวยศิลป์ 399 บาท จ่าย 1 ได้ 2",
+    contents: {
+      type: "bubble",
+      hero: {
+        type: "image",
+        url: CLOCK_IMAGE,
+        size: "full",
+        aspectRatio: "1:1",
+        aspectMode: "fit",
+        action: {
+          type: "uri",
+          uri: CLOCK_ORDER
+        }
+      },
+      footer: {
+        type: "box",
+        layout: "vertical",
+        spacing: "sm",
+        contents: [
+          {
+            type: "button",
+            style: "primary",
+            color: "#06C755",
+            action: {
+              type: "uri",
+              label: "สอบถาม / สั่งซื้อ",
+              uri: CLOCK_ORDER
+            }
+          },
+          {
+            type: "button",
+            action: {
+              type: "uri",
+              label: "แชร์ให้เพื่อน",
+              uri: CLOCK_SHARE
+            }
+          }
+        ]
+      }
+    }
+  };
+}
+
+const button = document.getElementById("share");
+const statusText = document.getElementById("status");
+
+async function start() {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+
+    if (!liff.isApiAvailable("shareTargetPicker")) {
+      statusText.textContent =
+        "กรุณาเปิดผ่าน LINE ที่รองรับการแชร์";
+      return;
+    }
+
+    button.disabled = false;
+    statusText.textContent = "พร้อมแชร์ทั้ง 3 ข้อความ";
+  } catch (error) {
+    statusText.textContent =
+      "เชื่อมต่อ LINE ไม่สำเร็จ: " + error.message;
+    console.error(error);
+  }
+}
+
+button.onclick = async function () {
+  button.disabled = true;
+  statusText.textContent = "กำลังเปิดหน้าต่างแชร์...";
+
+  try {
+    const result = await liff.shareTargetPicker([
+      { type: "text", text: introText },
+      rachatarnFlex(),
+      clockFlex()
+    ]);
+
+    statusText.textContent = result
+      ? "แชร์สำเร็จ"
+      : "ยกเลิกการแชร์";
+  } catch (error) {
+    statusText.textContent =
+      "แชร์ไม่สำเร็จ: " + error.message;
+    console.error(error);
+  } finally {
+    button.disabled = false;
+  }
+};
+
+start();
+</script>
+</body>
+</html>
